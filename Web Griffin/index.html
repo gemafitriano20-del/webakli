@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id" style="scroll-behavior: smooth; scroll-padding-top: 6rem;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Griffin - Divisi Akademik & Literasi</title>
+    
+    <!-- Fonts: Playfair Display (Serif/Academic) & Lato (Sans/Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons: Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config for Gold/Black Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        griffin: {
+                            black: '#0f0f0f',
+                            dark: '#1a1a1a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            gray: '#2a2a2a'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37; 
+            border-radius: 4px;
+        }
+
+        /* Gold Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Gold Border Gradient */
+        .border-gradient-gold {
+            border: 1px solid transparent;
+            border-image: linear-gradient(to right, #bf953f, #fcf6ba, #aa771c);
+            border-image-slice: 1;
+        }
+
+        /* Fade In Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Overlay */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1507842217121-9e49e2255eb7?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(15,15,15,0.7), rgba(15,15,15,1));
+        }
+
+        /* Animation for Grid Items */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-griffin-black text-gray-300 font-sans antialiased overflow-x-hidden overflow-hidden"> 
+    <!-- Note: Added overflow-hidden initially to body to prevent scrolling during intro -->
+
+    <!-- INTRO ANIMATION OVERLAY -->
+    <div id="intro-overlay" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center transition-opacity duration-1000 ease-in-out">
+        <div class="text-center">
+            <div class="relative inline-block mb-6 animate-pulse-slow">
+                <!-- Glowing effect behind logo -->
+                <div class="absolute inset-0 bg-griffin-gold blur-2xl opacity-20 rounded-full"></div>
+                <!-- Logo: Placeholder Icons8 -->
+                <img src="Griffin.png" onerror="this.src='https://img.icons8.com/ios-filled/150/d4af37/griffin.png'" alt="Griffin Loading" class="w-40 h-40 relative z-10 animate-fade-in-up object-contain">
+            </div>
+            <h1 class="text-3xl md:text-4xl font-serif text-white tracking-[0.2em] uppercase opacity-0 animate-fade-in-up" style="animation-delay: 0.5s; animation-fill-mode: forwards;">
+                Welcome
+            </h1>
+            <p class="text-griffin-gold text-sm tracking-widest mt-2 uppercase opacity-0 animate-fade-in-up" style="animation-delay: 1s; animation-fill-mode: forwards;">
+                To Griffin Websites
+            </p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-griffin-black/90 backdrop-blur-md border-b border-griffin-gold/20">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- Griffin Logo (Navbar): Placeholder -->
+                <img src="Griffin.png" onerror="this.src='https://img.icons8.com/ios-filled/50/d4af37/griffin.png'" alt="Griffin Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-serif font-bold text-griffin-gold tracking-widest">GRIFFIN</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#about" class="hover:text-griffin-gold transition-colors">Tentang</a>
+                <a href="#members" class="hover:text-griffin-gold transition-colors">Anggota</a>
+                <a href="#mps" class="hover:text-griffin-gold transition-colors">MPs</a>
+                <a href="#proker" class="hover:text-griffin-gold transition-colors">Program</a>
+                <a href="#news" class="hover:text-griffin-gold transition-colors">MAAFIN</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-griffin-gold">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative h-screen flex items-center justify-center text-center px-4 hero-bg pt-24">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="relative z-10 max-w-4xl mx-auto reveal">
+            <div class="mb-6 flex justify-center">
+                 <!-- Griffin Logo (Hero Section - Besar): Placeholder -->
+                 <img src="Griffin.png" onerror="this.src='https://img.icons8.com/ios-filled/150/d4af37/griffin.png'" alt="Griffin Logo" class="w-56 h-56 opacity-90 drop-shadow-[0_0_15px_rgba(212,175,55,0.3)] object-contain">
+            </div>
+            <h2 class="text-griffin-gold uppercase tracking-[0.3em] text-sm md:text-base mb-4 font-bold">Divisi Akademik & Literasi OSIS Kabinet Narathera</h2>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
+                Sharpening Minds,<br>
+                <span class="text-gradient-gold">Shaping Futures</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 font-light italic mb-10 max-w-2xl mx-auto">
+                "Membangun budaya literasi yang kritis dan iklim akademik yang prestatif untuk masa depan yang cemerlang."
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. TENTANG GRIFFIN -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-griffin-black">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h3 class="text-griffin-gold font-serif text-4xl mb-6">Tentang Griffin</h3>
+                <p class="text-gray-400 mb-6 leading-relaxed text-justify">
+                    <strong>Griffin</strong> adalah divisi bidang 3 dalam struktur OSIS yang berfokus pada pengembangan iklim akademik dan pembudayaan literasi siswa. Nama "Griffin" diambil dari makhluk mitologi yang merupakan perpaduan Singa dan Elang.
+                </p>
+                <p class="text-gray-400 mb-6 leading-relaxed text-justify">
+                    Kami hadir sebagai wadah pemelihara intelektual, memfasilitasi bantuan akademik, serta menyediakan ruang bagi mereka yang berkompetensi pada bidang akademik dan literasi.
+                </p>
+                
+                <div class="mt-8 p-6 border border-griffin-gray bg-griffin-dark relative">
+                    <div class="absolute -top-3 -left-3 text-griffin-gold bg-griffin-black p-1">
+                        <i data-lucide="feather" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-xl mb-2">Makna Simbol</h4>
+                    <p class="text-sm text-gray-400">
+                        <span class="text-griffin-gold font-bold">Tubuh Singa:</span> Melambangkan kekuatan mental dan ketahanan dalam menuntut ilmu.<br>
+                        <span class="text-griffin-gold font-bold">Sayap & Kepala Elang:</span> Melambangkan visi yang tajam, wawasan luas, dan kemampuan literasi untuk melihat dunia dari perspektif yang lebih tinggi.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="reveal delay-200 grid gap-6">
+                <div class="bg-griffin-dark p-8 border-l-4 border-griffin-gold hover:bg-griffin-gray transition-colors">
+                    <h4 class="text-2xl font-serif text-white mb-2">Visi</h4>
+                    <p class="text-gray-400 italic">"Terwujudnya lingkungan sekolah yang berwawasan luas, kritis, dan prestatif berlandaskan budaya literasi yang kuat."</p>
+                </div>
+                <div class="bg-griffin-dark p-8 border-l-4 border-griffin-gold hover:bg-griffin-gray transition-colors">
+                    <h4 class="text-2xl font-serif text-white mb-2">Misi</h4>
+                    <ul class="text-gray-400 list-disc list-inside space-y-2">
+                        <li>Memfasilitasi pengembangan potensi akademik dan literasi siswa melalui program-program kerja divisi.</li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. OUR MEMBERS -->
+    <section id="members" class="py-24 px-6 md:px-12 bg-griffin-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-griffin-gold tracking-widest text-sm uppercase font-bold">Struktur Organisasi</span>
+                <h3 class="text-4xl font-serif text-white mt-2">Daftar Anggota</h3>
+                <div class="w-24 h-1 bg-griffin-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Member Card 1 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <!-- Placeholder Image - ADDED loading="lazy" -->
+                        <img src="Azmi.JPG" alt="Ketua" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">Azmi Charisa</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">Koordinator Divisi</p>
+                </div>
+
+                <!-- Member Card 2 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal delay-100">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <img src="Valen.JPG" alt="Sekretaris" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">Valentino Gregory</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">Vice-Koor Divisi</p>
+                </div>
+
+                <!-- Member Card 3 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal delay-200">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <img src="Hafizh.JPG" alt="Anggota" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">Hafizh Maulana</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">Super Backuper</p>
+                </div>
+
+                <!-- Member Card 4 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal delay-300">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <img src="Zia.JPG" alt="Anggota" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">Zahira Gaza</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">The Reminder</p>
+                </div>
+
+                <!-- Member Card 5 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <img src="Langit.JPG" alt="Anggota" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">M Langit</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">The Joker of Griffin</p>
+                </div>
+
+                <!-- Member Card 6 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal delay-100">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <img src="Gema.JPG" alt="Anggota" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">Gema Takbir</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">Website Builder + Chance Maker</p>
+                </div>
+
+                <!-- Member Card 7 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal delay-200">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <img src="Iwana.JPG" alt="Anggota" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">Iwana Aqila</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">A constant presence</p>
+                </div>
+
+                <!-- Member Card 8 -->
+                <div class="group bg-griffin-black p-6 text-center border border-griffin-gray hover:border-griffin-gold transition-all duration-300 reveal delay-300">
+                    <div class="w-24 h-24 mx-auto bg-gray-700 rounded-full mb-4 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                        <img src="Udin.JPG" alt="Anggota" loading="lazy" class="object-cover w-full h-full" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <h4 class="text-white font-serif text-xl">Faiz Izzuddin</h4>
+                    <p class="text-griffin-gold text-sm uppercase tracking-wider mt-1">Very Volunteer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OUR MPs (Majelis Perwakilan) -->
+    <section id="mps" class="py-20 px-6 md:px-12 bg-griffin-black border-y border-griffin-gray">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <div class="mb-4">
+                    <i data-lucide="scale" class="w-12 h-12 text-griffin-gold mx-auto"></i>
+                </div>
+                <h3 class="text-3xl font-serif text-white mb-4">Majelis Perwakilan (MPs)</h3>
+                <p class="text-gray-400 text-lg leading-relaxed italic max-w-3xl mx-auto">
+                    "Organisasi yang bertugas mengawasi, memberi masukan, dan menampung aspirasi siswa untuk kemajuan Divisi Griffin."
+                </p>
+            </div>
+
+            <div class="flex justify-center">
+                <!-- Single MP Card -->
+                <div class="flex items-center gap-6 bg-griffin-dark p-8 border-l-4 border-griffin-gold reveal max-w-lg w-full hover:bg-griffin-gray transition-colors">
+                     <div class="w-24 h-24 rounded-full overflow-hidden shrink-0 border-2 border-griffin-gray">
+                        <img src="Makhbub.JPG" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&q=80&w=200&h=200'">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-serif text-2xl">Faiz Makhbub</h4>
+                        <p class="text-griffin-gold text-sm uppercase tracking-wider font-bold">Komisi 1 divisi Akademik dan Literasi</p>
+                        <p class="text-gray-500 text-sm mt-2 italic">"Mengawal aspirasi demi prestasi."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROGRAM & PROJEK -->
+    <section id="proker" class="py-24 px-6 md:px-12 bg-griffin-dark">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- SECTION HEADER -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-griffin-gold tracking-widest text-sm uppercase font-bold">Rencana Strategis</span>
+                <h3 class="text-4xl font-serif text-white mt-2">Program & Projek</h3>
+                <div class="w-24 h-1 bg-griffin-gold mx-auto mt-4"></div>
+            </div>
+
+            <!-- SUBSECTION 1: PROGRAM KERJA (RUTIN) -->
+            <div class="mb-20">
+                <div class="flex items-center gap-4 mb-8 reveal">
+                    <div class="h-px bg-griffin-gray flex-1"></div>
+                    <h4 class="text-2xl font-serif text-griffin-gold">Program Kerja Rutin</h4>
+                    <div class="h-px bg-griffin-gray flex-1"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Proker 1: OFIN -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i data-lucide="cloud-sun" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">OFIN</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">Oh, seFerti itu Insan ceNdekia esok hari</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Pengumuman harian mengenai prediksi cuaca esok hari menurut BMKG kepada civitas.
+                        </p>
+                    </div>
+
+                    <!-- Proker 2: MUFFIN -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal delay-100">
+                        <div class="flex items-center gap-3 mb-3">
+                             <i data-lucide="lightbulb" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">MUFFIN</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">MinggU ini ada Fun Fact, mIN!</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Pemberitahuan fakta-fakta unik dan menarik setiap akhir minggu di majalah dinding.
+                        </p>
+                    </div>
+
+                    <!-- Proker 3: BLUFIN -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal delay-200">
+                        <div class="flex items-center gap-3 mb-3">
+                             <i data-lucide="file-signature" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">BLUFIN</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">BLUe paper For IziN</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Fasilitas formulir perizinan resmi bagi siswa yang mengikuti lomba eksternal.
+                        </p>
+                    </div>
+
+                    <!-- Proker 4: PARAFIN -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal delay-300">
+                        <div class="flex items-center gap-3 mb-3">
+                             <i data-lucide="megaphone" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">PARAFIN</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">PAge of infoRmAtion For competitIoNs</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Kurasi dan penyebaran informasi lomba eksternal via POSDAT & WhatsApp.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-gray-800">
+                            <a href="https://docs.google.com/spreadsheets/d/17HcubKeTKMAJrENCaUNqGJIrlS0oQOaREheARoqyK3k/edit?gid=242672581#gid=242672581" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-griffin-gold hover:text-white transition-colors uppercase tracking-wider">
+                                <i data-lucide="link" class="w-3 h-3"></i>
+                                Buka Tautan
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Proker 5: MORFIN -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal">
+                        <div class="flex items-center gap-3 mb-3">
+                             <i data-lucide="award" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">MORFIN</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">Mengapresiasi sOsok Really Fintar yang wIN</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Apresiasi foto dan detail prestasi pemenang lomba di mading Gedung B.
+                        </p>
+                    </div>
+
+                    <!-- Proker 6: DOLPHIN -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal delay-100">
+                        <div class="flex items-center gap-3 mb-3">
+                             <i data-lucide="hard-drive" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">DOLPHIN</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">Database di gOogLe drive isi Pelajaran buat baHan lock IN</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Bank data materi belajar dan bahan sumatif yang terpusat di Google Drive.
+                        </p>
+                    </div>
+
+                    <!-- Proker 7: MAAFIN -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal delay-200">
+                        <div class="flex items-center gap-3 mb-3">
+                             <i data-lucide="radio" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">MAAFIN</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">MAri kitA Fahamkan dirI dengan News terbaru</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Siaran berita audio dan tempelan artikel mingguan di Gedung Pendidikan.
+                        </p>
+                    </div>
+
+                    <!-- Proker 8: KOFFEINE -->
+                    <div class="bg-griffin-black p-6 rounded-sm border-l-4 border-griffin-gold hover:bg-gray-900 transition-colors reveal delay-300">
+                        <div class="flex items-center gap-3 mb-3">
+                             <i data-lucide="brain-circuit" class="text-griffin-gold w-6 h-6"></i>
+                            <h5 class="text-2xl font-bold text-griffin-gold tracking-wide">KOFFEINE</h5>
+                        </div>
+                        <p class="text-xs text-white uppercase tracking-wider mb-2 font-bold opacity-80">Kuis Otentik FunFact dan nEws aklI buat yaNg ingEt</p>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Kuis bulanan berhadiah berdasarkan materi dari program MUFFIN dan MAAFIN.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSECTION 2: PROJEK (BESAR/EVENT) -->
+            <div>
+                 <div class="flex items-center gap-4 mb-8 reveal">
+                    <div class="h-px bg-griffin-gray flex-1"></div>
+                    <h4 class="text-2xl font-serif text-griffin-gold">Projek Unggulan</h4>
+                    <div class="h-px bg-griffin-gray flex-1"></div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                     <!-- Projek 1: TURBIN -->
+                    <div class="group relative overflow-hidden h-72 rounded-sm reveal border border-griffin-gray">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('Turbin.jpg');" onerror="this.style.backgroundImage='url(https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1000&auto=format&fit=crop)'"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-95"></div>
+                        <div class="absolute bottom-0 p-6">
+                            <h5 class="text-3xl font-serif text-griffin-gold mb-1">TURBIN</h5>
+                            <p class="text-xs text-white uppercase font-bold mb-3">Teaching kURektif Bersama guru Insan ceNdekia</p>
+                            <p class="text-gray-400 text-sm line-clamp-3 leading-relaxed">
+                                Fasilitasi jam tambahan belajar (Teaching) dengan guru pilihan siswa menjelang Penilaian Akhir Semester (PAS/PAT).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Projek 2: NASHIFUDIN -->
+                    <div class="group relative overflow-hidden h-72 rounded-sm reveal delay-100 border border-griffin-gray">
+                         <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('Nashifuddin.jpg');" onerror="this.style.backgroundImage='url(https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1000&auto=format&fit=crop)'"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-95"></div>
+                        <div class="absolute bottom-0 p-6">
+                            <h5 class="text-3xl font-serif text-griffin-gold mb-1">NASHIFUDIN</h5>
+                            <p class="text-xs text-white uppercase font-bold mb-3">baNtuAn Summarize matHerI For Ujian</p>
+                            <p class="text-gray-400 text-sm line-clamp-3 leading-relaxed">
+                                Penyediaan rangkuman materi dan latihan soal tervalidasi di Google Drive serta program volunteer pembuat soal.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gray-800">
+                            <a href="https://drive.google.com/drive/folders/1wp9NDdjvPwZ9DOQlV9bZb2XG57lTPZjs" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-griffin-gold hover:text-white transition-colors uppercase tracking-wider">
+                                <i data-lucide="link" class="w-3 h-3"></i>
+                                Buka Tautan
+                            </a>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Projek 3: KOPIN -->
+                    <div class="group relative overflow-hidden h-72 rounded-sm reveal delay-200 border border-griffin-gray">
+                         <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('Kopin.jpg');" onerror="this.style.backgroundImage='url(https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1000&auto=format&fit=crop)'"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent opacity-95"></div>
+                        <div class="absolute bottom-0 p-6">
+                            <h5 class="text-3xl font-serif text-griffin-gold mb-1">KOPIN</h5>
+                            <p class="text-xs text-white uppercase font-bold mb-3">Keren nih bOss, ada Penerus h.b. JassIN</p>
+                            <p class="text-gray-400 text-sm line-clamp-3 leading-relaxed">
+                                Ruang apresiasi karya sastra (cerpen/puisi) melalui perlombaan berkala dan publikasi karya terbaik di POSDAT.
+                            </p>
+                        <div class="mt-4 pt-4 border-t border-gray-800">
+                            <a href="https://bit.ly/GriffinKOPIN" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-griffin-gold hover:text-white transition-colors uppercase tracking-wider">
+                                <i data-lucide="link" class="w-3 h-3"></i>
+                                Buka Tautan
+                            </a>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. MAAFIN (BERITA) -->
+    <section id="news" class="py-24 px-6 md:px-12 bg-griffin-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="text-center md:text-left">
+                    <span class="text-griffin-gold tracking-widest text-sm uppercase font-bold">Program MAAFIN</span>
+                    <h3 class="text-4xl font-serif text-white mt-2">News Update</h3>
+                    <p class="text-gray-500 mt-4 max-w-xl">"MAri kitA Fahamkan dirI dengan News terbaru"</p>
+                </div>
+                <!-- Admin Upload Button -->
+                <button onclick="openAdminPanel()" id="admin-btn" class="relative z-10 cursor-pointer mt-4 md:mt-0 px-6 py-2 border border-griffin-gray rounded-sm text-xs text-gray-400 hover:text-white hover:border-griffin-gold hover:bg-griffin-dark transition-all flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    Akses Admin
+                </button>
+            </div>
+
+            <!-- News Grid Container (Rendered by JS) -->
+            <div id="news-grid" class="grid md:grid-cols-3 gap-8">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-griffin-dark py-12 px-6 border-t border-griffin-gray">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="mb-6 md:mb-0">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                    <i data-lucide="award" class="text-griffin-gold"></i>
+                    <h2 class="text-2xl font-serif font-bold text-white tracking-widest">GRIFFIN</h2>
+                </div>
+                <p class="text-gray-500 text-sm">Divisi Akademik & Literasi OSIS</p>
+
+            </div>
+
+            <div class="flex flex-col items-center md:items-end">
+                <p class="text-griffin-gold font-serif italic text-lg mb-4">"Scientia Potentia Est"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAIL NEWS MODAL -->
+    <div id="news-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 md:p-6">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-sm transition-opacity" onclick="closeNews()"></div>
+        <div class="relative w-full max-w-3xl max-h-[90vh] flex flex-col bg-griffin-dark border border-griffin-gray shadow-2xl rounded-sm overflow-hidden animate-fade-in">
+            <div class="absolute top-0 right-0 z-50 p-4">
+                <button onclick="closeNews()" class="bg-black/50 hover:bg-griffin-gold hover:text-black text-white p-2 rounded-full transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto custom-scrollbar">
+                <img id="modal-image" src="" class="w-full h-64 md:h-80 object-cover">
+                <div class="p-6 md:p-10">
+                    <div class="flex items-center gap-4 text-sm text-griffin-gold mb-4 font-bold tracking-wider uppercase">
+                        <span id="modal-category"></span>
+                        <span class="w-1 h-1 bg-gray-500 rounded-full"></span>
+                        <span id="modal-date" class="text-gray-400 font-normal normal-case"></span>
+                    </div>
+                    <h2 id="modal-title" class="text-3xl md:text-4xl font-serif text-white mb-8 leading-tight border-b border-gray-800 pb-6"></h2>
+                    <div id="modal-body" class="text-gray-300 leading-relaxed space-y-4 text-justify text-lg font-light"></div>
+                    <div class="mt-10 pt-6 border-t border-gray-800 flex justify-between items-center">
+                        <button onclick="closeNews()" class="flex items-center gap-2 px-6 py-3 border border-griffin-gold text-griffin-gold hover:bg-griffin-gold hover:text-black transition-all duration-300 uppercase tracking-widest text-sm font-bold rounded-sm">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL (AUTH & UPLOAD/EDIT) -->
+    <div id="upload-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 md:p-6">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-sm transition-opacity" onclick="closeUpload()"></div>
+        
+        <div class="relative w-full max-w-xl max-h-[90vh] flex flex-col bg-griffin-dark border border-griffin-gold shadow-2xl rounded-sm animate-fade-in">
+            
+            <!-- Sticky Header -->
+            <div class="flex justify-between items-center p-6 border-b border-gray-800 shrink-0 bg-griffin-dark z-10">
+                <h3 id="modal-form-title" class="text-2xl font-serif text-white">Admin Panel</h3>
+                <button onclick="closeUpload()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+
+            <!-- Scrollable Content Area -->
+            <div class="p-6 overflow-y-auto custom-scrollbar">
+                
+                <!-- Section 1: Authentication (Only shows if not logged in) -->
+                <div id="auth-section" class="space-y-4">
+                    <p class="text-gray-400 text-sm">Silakan masukkan password administrator untuk mengelola berita.</p>
+                    <div>
+                        <label class="block text-xs uppercase text-griffin-gold font-bold mb-1">Password</label>
+                        <input type="password" id="admin-password" class="w-full bg-griffin-black border border-gray-700 p-3 text-white focus:border-griffin-gold focus:outline-none rounded-sm" placeholder="***">
+                    </div>
+                    <button onclick="verifyPassword()" class="w-full py-3 bg-griffin-gold text-black font-bold uppercase tracking-widest hover:bg-white transition-colors mt-2">
+                        Masuk
+                    </button>
+                </div>
+                
+                <!-- Section 2: Upload/Edit Form (Hidden by default) -->
+                <form id="uploadForm" onsubmit="submitNews(event)" class="space-y-4 hidden">
+                    <div class="bg-green-900/30 border border-green-500/50 p-3 text-green-400 text-xs mb-4 rounded-sm flex items-center gap-2">
+                         <i data-lucide="check-circle" class="w-4 h-4"></i> <span id="auth-status">Mode Admin Aktif</span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs uppercase text-griffin-gold font-bold mb-1">Judul Berita</label>
+                        <input type="text" id="input-title" required class="w-full bg-griffin-black border border-gray-700 p-3 text-white focus:border-griffin-gold focus:outline-none rounded-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs uppercase text-griffin-gold font-bold mb-1">Kategori</label>
+                            <select id="input-category" class="w-full bg-griffin-black border border-gray-700 p-3 text-white focus:border-griffin-gold focus:outline-none rounded-sm">
+                                <option>Akademik</option>
+                                <option>Literasi</option>
+                                <option>Event</option>
+                                <option>Pengumuman</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase text-griffin-gold font-bold mb-1">Tanggal</label>
+                            <input type="date" id="input-date" required class="w-full bg-griffin-black border border-gray-700 p-3 text-white focus:border-griffin-gold focus:outline-none rounded-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase text-griffin-gold font-bold mb-1">URL Gambar</label>
+                        <input type="url" id="input-image" placeholder="https://..." required class="w-full bg-griffin-black border border-gray-700 p-3 text-white focus:border-griffin-gold focus:outline-none rounded-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase text-griffin-gold font-bold mb-1">Isi Berita (HTML Support)</label>
+                        <textarea id="input-content" rows="4" required class="w-full bg-griffin-black border border-gray-700 p-3 text-white focus:border-griffin-gold focus:outline-none rounded-sm" placeholder="Tulis isi berita di sini..."></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn" class="w-full py-3 bg-griffin-gold text-black font-bold uppercase tracking-widest hover:bg-white transition-colors mt-2">
+                        Simpan Berita
+                    </button>
+                    <button type="button" onclick="resetFormState()" class="w-full py-2 bg-transparent border border-gray-600 text-gray-400 hover:text-white transition-colors text-xs uppercase">
+                        Batal / Reset
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL (NEW) -->
+    <div id="delete-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm transition-opacity" onclick="closeDeleteModal()"></div>
+        <div class="relative w-full max-w-sm bg-griffin-dark border border-red-900 shadow-2xl rounded-sm p-6 text-center animate-fade-in">
+             <div class="w-16 h-16 bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-800 text-red-500">
+                <i data-lucide="trash-2" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-serif text-white mb-2">Hapus Berita?</h3>
+            <p class="text-gray-400 text-sm mb-6">Tindakan ini tidak dapat dibatalkan. Berita akan hilang selamanya.</p>
+            
+            <div class="flex gap-3">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2 border border-gray-600 text-gray-300 hover:bg-gray-800 transition-colors text-sm font-bold uppercase">
+                    Batal
+                </button>
+                <button onclick="confirmDelete()" class="flex-1 py-2 bg-red-700 hover:bg-red-600 text-white transition-colors text-sm font-bold uppercase">
+                    Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        // --- 1. IMPORT FIREBASE (JANGAN DIUBAH) ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // --- 2. KONFIGURASI FIREBASE (PASTE KODE DARI CONSOLE DI SINI) ---
+        // Ganti bagian ini dengan config dari Langkah 1
+        const firebaseConfig = {
+            apiKey: "AIzaSyAm_MV51OkfdcNu8lt9JBiLII8qSxJ9vMc",
+            authDomain: "web-akli.firebaseapp.com",
+            projectId: "web-akli",
+            storageBucket: "web-akli.firebasestorage.app",
+            messagingSenderId: "571826900970",
+            appId: "1:571826900970:web:be2ba120f5e84a272cac93"
+        };
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const newsCollection = collection(db, "news"); // Nama koleksi di database
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-opacity-95');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-opacity-90');
+            }
+        });
+
+        // Intersection Observer
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+        
+        // --- NEWS DATA & LOGIC ---
+        let isAdmin = false;
+        let editingId = null; // ID dokumen Firestore untuk edit
+        let deleteId = null;  // ID dokumen Firestore untuk hapus
+        let newsData = [];    // Array penampung data dari Firebase
+
+        // Format Date Helper
+        function formatDate(dateString) {
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const d = new Date(dateString);
+            return isNaN(d.getTime()) ? dateString : d.toLocaleDateString('id-ID', options);
+        }
+
+        // --- FUNGSI FETCH DARI FIREBASE ---
+        async function fetchNews() {
+            const grid = document.getElementById('news-grid');
+            grid.innerHTML = '<p class="text-white text-center col-span-3">Memuat berita...</p>';
+            
+            try {
+                // Ambil data, urutkan berdasarkan tanggal (descending/terbaru diatas)
+                const q = query(newsCollection, orderBy("date", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                newsData = []; // Reset local array
+                
+                querySnapshot.forEach((doc) => {
+                    newsData.push({ id: doc.id, ...doc.data() });
+                });
+
+                renderNews();
+            } catch (error) {
+                console.error("Error loading news: ", error);
+                grid.innerHTML = '<p class="text-red-500 text-center col-span-3">Gagal memuat berita. Cek koneksi internet.</p>';
+            }
+        }
+
+        // Render News Grid
+        function renderNews() {
+            const grid = document.getElementById('news-grid');
+            grid.innerHTML = ''; 
+            
+            newsData.forEach((news, index) => {
+                const article = document.createElement('article');
+                article.className = 'group cursor-pointer reveal relative';
+                
+                article.innerHTML = `
+                    <div class="overflow-hidden mb-4 h-56 relative" onclick="window.openNews(${index})">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors z-10"></div>
+                        <img src="${news.image}" alt="${news.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute bottom-4 right-4 bg-griffin-gold text-griffin-black text-xs px-3 py-1 font-bold z-20 opacity-0 group-hover:opacity-100 transition-opacity">BACA SELENGKAPNYA</div>
+                        
+                        ${isAdmin ? `
+                        <div class="absolute top-2 right-2 flex gap-2 z-50" onclick="event.stopPropagation()">
+                            <button onclick="event.stopPropagation(); window.editNews('${news.id}', ${index})" class="bg-blue-600 text-white p-2 rounded-sm hover:bg-blue-500 shadow-lg cursor-pointer" title="Edit">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="event.stopPropagation(); window.askDelete('${news.id}')" class="bg-red-600 text-white p-2 rounded-sm hover:bg-red-500 shadow-lg cursor-pointer" title="Hapus">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-griffin-gold mb-2">
+                        <span>${formatDate(news.date)}</span>
+                        <span class="w-1 h-1 bg-gray-500 rounded-full"></span>
+                        <span>${news.category}</span>
+                    </div>
+                    <h4 class="text-xl font-serif text-white mb-2 group-hover:text-griffin-gold transition-colors" onclick="window.openNews(${index})">${news.title}</h4>
+                    <p class="text-gray-400 text-sm line-clamp-2" onclick="window.openNews(${index})">
+                        ${news.content.replace(/<[^>]*>?/gm, '').substring(0, 100)}...
+                    </p>
+                `;
+                grid.appendChild(article);
+            });
+            
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            lucide.createIcons();
+            
+            // Update Admin Button Text
+            const adminBtn = document.getElementById('admin-btn');
+            if (isAdmin && adminBtn) {
+                adminBtn.innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Berita';
+                adminBtn.classList.remove('text-gray-400');
+                adminBtn.classList.add('text-griffin-gold', 'border-griffin-gold');
+            }
+        }
+
+        // --- GLOBAL FUNCTIONS (ATTACHED TO WINDOW) ---
+
+        window.openNews = function(index) {
+            const news = newsData[index];
+            document.getElementById('modal-image').src = news.image;
+            document.getElementById('modal-date').textContent = formatDate(news.date);
+            document.getElementById('modal-category').textContent = news.category;
+            document.getElementById('modal-title').textContent = news.title;
+            document.getElementById('modal-body').innerHTML = news.content;
+            document.getElementById('news-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeNews = function() {
+            document.getElementById('news-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.hideIntro = function() {
+            const overlay = document.getElementById('intro-overlay');
+            if(overlay && !overlay.classList.contains('hidden')) {
+                overlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }, 1000);
+            }
+        }
+
+        window.openAdminPanel = function() {
+            if (isAdmin) {
+                window.resetFormState();
+                document.getElementById('auth-section').classList.add('hidden');
+                document.getElementById('uploadForm').classList.remove('hidden');
+                document.getElementById('upload-modal').classList.remove('hidden');
+            } else {
+                document.getElementById('auth-section').classList.remove('hidden');
+                document.getElementById('uploadForm').classList.add('hidden');
+                document.getElementById('admin-password').value = '';
+                document.getElementById('upload-modal').classList.remove('hidden');
+            }
+        }
+
+        window.verifyPassword = function() {
+            const password = document.getElementById('admin-password').value;
+            if (password === "gemaganteng") {
+                isAdmin = true;
+                alert("Mode Admin Aktif! Koneksi ke Firebase Berhasil.");
+                renderNews();
+                window.openAdminPanel();
+            } else {
+                alert("Password Salah!");
+            }
+        }
+
+        window.closeUpload = function() {
+            document.getElementById('upload-modal').classList.add('hidden');
+            window.resetFormState();
+        }
+
+        window.editNews = function(id, index) {
+            editingId = id; // Simpan ID Firebase
+            const news = newsData[index];
+            
+            document.getElementById('input-title').value = news.title;
+            document.getElementById('input-category').value = news.category;
+            document.getElementById('input-date').value = news.date;
+            document.getElementById('input-image').value = news.image;
+            
+            // PERBAIKAN: Mengubah <br> kembali menjadi Enter (\n) saat diedit agar rapi di kotak input
+            let cleanContent = news.content.replace(/^<p>|<\/p>$/g, ""); // Hapus tag <p> pembungkus
+            cleanContent = cleanContent.replace(/<br\s*\/?>/gi, "\n"); // Ubah <br> jadi Enter
+            
+            document.getElementById('input-content').value = cleanContent;
+
+            document.getElementById('modal-form-title').innerText = "Edit Berita";
+            document.getElementById('submit-btn').innerText = "Update Berita";
+            
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('uploadForm').classList.remove('hidden');
+            document.getElementById('upload-modal').classList.remove('hidden');
+        }
+
+        window.askDelete = function(id) {
+            deleteId = id; // Simpan ID Firebase
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        window.closeDeleteModal = function() {
+            document.getElementById('delete-modal').classList.add('hidden');
+            deleteId = null;
+        }
+
+        window.confirmDelete = async function() {
+            if (deleteId) {
+                try {
+                    await deleteDoc(doc(db, "news", deleteId));
+                    await fetchNews(); // Refresh data dari server
+                    window.closeDeleteModal();
+                    alert("Berita berhasil dihapus dari database.");
+                } catch (e) {
+                    console.error("Error removing document: ", e);
+                    alert("Gagal menghapus berita.");
+                }
+            }
+        }
+
+        window.resetFormState = function() {
+            editingId = null;
+            document.getElementById('uploadForm').reset();
+            document.getElementById('modal-form-title').innerText = "Admin Panel";
+            document.getElementById('submit-btn').innerText = "Posting Berita";
+        }
+
+        // --- SUBMIT LOGIC (CREATE & UPDATE TO FIREBASE) ---
+        window.submitNews = async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "Menyimpan...";
+            submitBtn.disabled = true;
+
+            const contentInput = document.getElementById('input-content').value;
+            
+            // PERBAIKAN: Mengubah tombol Enter (\n) menjadi tag <br> agar baris baru terbaca di website
+            const contentFormatted = contentInput.replace(/\n/g, "<br>");
+
+            const newsPayload = {
+                title: document.getElementById('input-title').value,
+                category: document.getElementById('input-category').value,
+                date: document.getElementById('input-date').value,
+                image: document.getElementById('input-image').value,
+                content: `<p>${contentFormatted}</p>` 
+            };
+
+            try {
+                if (editingId) {
+                    // Update Existing in Firebase
+                    const newsRef = doc(db, "news", editingId);
+                    await updateDoc(newsRef, newsPayload);
+                    alert("Berita Berhasil Diupdate!");
+                } else {
+                    // Create New in Firebase
+                    await addDoc(newsCollection, newsPayload);
+                    alert("Berita Berhasil Diupload!");
+                }
+                
+                // Refresh & Close
+                await fetchNews();
+                window.closeUpload();
+
+            } catch (e) {
+                console.error("Error adding/updating document: ", e);
+                alert("Terjadi kesalahan saat menyimpan ke database.");
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Jalankan saat HTML selesai dimuat (lebih cepat dari load gambar)
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchNews();
+            setTimeout(hideIntro, 1500); // Tunggu 1.5 detik
+        });
+
+        // Fallback: Pastikan intro hilang maksimal 4 detik jika ada error
+        setTimeout(hideIntro, 4000);
+
+        // Event Listeners for Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                window.closeNews();
+                window.closeUpload();
+                window.closeDeleteModal();
+            }
+        });
+    </script>
+</body>
+</html>
